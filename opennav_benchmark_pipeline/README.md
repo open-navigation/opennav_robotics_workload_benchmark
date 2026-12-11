@@ -26,7 +26,7 @@ Change to what is appropriate for your situation in the Dockerfiles. If doing HI
 | Var | Default | Purpose |
 |---|---|---|
 | `AUTONOMY_IMAGE` | `opennav_benchmark/robotic_amr_workload:jazzy` | Autonomy workload image. |
-| `VLM_IMAGE` | `""` | If non-empty, also launches a VLM container from this image with tag belonging to the platform under benchmark (i.e. `jetson_thor`, `amd_strix_halo`, `jetson_orin`). |
+| `VLM_IMAGE` | `""` | If non-empty, also launches a VLM container from this image with tag belonging to the platform under benchmark (i.e. `jetson_thor`, `amd_strix_halo`, `jetson_orin`, `intel_robinson_bay`). |
 | `METRICS_SCRIPT` | `"capture_system_metrics.py"` | If non-empty, runs this executable on the host during the benchmark. |
 | `BENCHMARK_DURATION_SEC` | `1800` | How long to hold the benchmark before tearing down. |
 | `STARTUP_WAIT_SEC` | `20` | Seconds to wait after launching containers before starting to record metrics. |
@@ -71,7 +71,7 @@ The AI workload (VLM) is packaged separately for each benchmark platform under `
 cd /path/to/opennav_robotics_workload_benchmark
 
 # Tag suffix = the platform directory under docker/ai_workload/:
-#   jetson_orin, jetson_thor, amd_strix_halo, jetson_thor_optimized
+#   jetson_orin, jetson_thor, amd_strix_halo, jetson_thor_optimized, intel_robinson_bay
 docker build -t opennav_benchmark/ai_workload:amd_strix_halo \
   -f opennav_benchmark_pipeline/docker/ai_workload/amd_strix_halo/Dockerfile .
 ```
@@ -79,7 +79,7 @@ docker build -t opennav_benchmark/ai_workload:amd_strix_halo \
 You can test it via:
 
 ```bash
-./opennav_benchmark_pipeline/run_vlm.sh opennav_benchmark/ai_workload:amd_strix_halo  # jetson_orin, jetson_thor, amd_strix_halo, jetson_thor_optimized
+./opennav_benchmark_pipeline/run_vlm.sh opennav_benchmark/ai_workload:amd_strix_halo  # jetson_orin, jetson_thor, amd_strix_halo, jetson_thor_optimized, intel_robinson_bay
 ```
 
 Each platform directory also ships a `profile.sh` capturing the extra `docker run` flags that platform needs (GPU runtime, device passthrough, etc.). 
@@ -107,7 +107,7 @@ The benchmark orchestrator only launches the VLM container when `VLM_IMAGE` is s
 
 ```bash
 cd /path/to/opennav_robotics_workload_benchmark
-VLM_IMAGE=opennav_benchmark/ai_workload:amd_strix_halo ./opennav_benchmark_pipeline/run_benchmark.sh  # replace tags with jetson_orin, jetson_thor, jetson_thor_optimized
+VLM_IMAGE=opennav_benchmark/ai_workload:amd_strix_halo ./opennav_benchmark_pipeline/run_benchmark.sh  # replace tags with jetson_orin, jetson_thor, jetson_thor_optimized, intel_robinson_bay
 ```
 
 For ad-hoc runs, you can launch the autonomy workload container by hand without the rest of the benchmark:
@@ -147,6 +147,7 @@ python opennav_benchmark_analysis/compare_platforms.py \
   --amd  opennav_benchmark_logs/run_<amd_ts>/system_metrics.json \
   --orin opennav_benchmark_logs/run_<orin_ts>/system_metrics.json \
   --thor opennav_benchmark_logs/run_<thor_ts>/system_metrics.json \
+  --intel opennav_benchmark_logs/run_<intel_ts>/system_metrics.json \
   --output-dir ./output
 ```
 

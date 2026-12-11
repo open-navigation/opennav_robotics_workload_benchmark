@@ -137,7 +137,7 @@ A tl;dr summary of key points is provided below.
 
 From the three platforms evaluated, we can see that the AMD Strix Halo and NVIDIA Jetson Thor are very close in GPU & memory performance. Strix Halo however has ~2.7x more CPU headroom than the NVIDIA Jetson Thor leaving substantial room for additional application or algorithmic workloads. NVIDIA's Thor has sufficient headroom though as long as additional workloads are minimal and is considered still as a great option.
 
-When the AI workloads are optimized per-platform rather than using portable, cross-platform supported quantizations and libraries, a significant jump in performance can be seen on both Jetson Thor and AMD Strix Halo. These optimized configurations and results are respectively named and also compared in the analysis.
+When the AI workloads are optimized per-platform rather than using portable, cross-platform supported quantizations and libraries, a significant jump in performance can be seen on all platforms. These optimized configurations and results are respectively named and also compared in the analysis.
 
 The Orin AGX is significantly behind in CPU, GPU, and application performance. The Orin AGX was unable to complete 70% of the missions in the benchmark due to its inability to process navigation and AI workloads in real-time, completely saturating the GPU and key CPU cores.
 
