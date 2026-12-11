@@ -18,10 +18,13 @@
 
 Usage:
     python compare_platforms.py --amd <file> --thor <file> [--orin <file>]
-        [--output-dir ./output]
+        [--intel <file>] [--output-dir ./output]
 
 Any subset of the platforms may be given: the charts cover whichever runs
-are passed.
+are passed. For example, all four platforms (AMD Strix Halo, NVIDIA Jetson
+Orin, NVIDIA Jetson Thor, Intel Robinson Bay) at max power, or the AI
+workload optimized runs, which exist for AMD, Thor and Intel but not Orin:
+    python compare_platforms.py --amd <amd_opt> --thor <thor_opt> --intel <intel_opt>
 """
 
 import argparse
@@ -44,12 +47,14 @@ PLATFORM_COLORS = {
     'amd': '#EF553B',
     'orin': '#00CC96',
     'thor': '#636EFA',
+    'intel': '#FFA15A',
 }
 
 PLATFORM_ARG_LABELS = {
     'amd': 'AMD Strix Halo',
     'orin': 'NVIDIA Jetson Orin',
     'thor': 'NVIDIA Jetson Thor',
+    'intel': 'Intel Robinson Bay',
 }
 
 
@@ -913,8 +918,6 @@ def plot_summary_bars(platforms):
         'cpu_total', 'gpu_util', 'ram_percent',
         'cpu_temp', 'gpu_temp',
     ]
-    # Add memory bandwidth if available
-    bw_metrics = ['mem_busy_percent', 'mem_bandwidth_gbps']
 
     # Collect all available metrics across platforms
     all_metrics = set()
@@ -922,9 +925,6 @@ def plot_summary_bars(platforms):
         all_metrics.update(df.columns)
 
     metrics_to_plot = [m for m in key_metrics if m in all_metrics]
-    for m in bw_metrics:
-        if m in all_metrics:
-            metrics_to_plot.append(m)
 
     fig = go.Figure()
 
@@ -1110,13 +1110,15 @@ def plot_vlm_comparison(platforms_vlm):
 
 def main():
     parser = argparse.ArgumentParser(
-        description='Compare benchmark results across 3 hardware platforms.')
+        description='Compare benchmark results across up to 4 hardware platforms.')
     parser.add_argument('--amd',
                         help='Path to AMD Strix Halo metrics JSON')
     parser.add_argument('--orin',
                         help='Path to Jetson Orin metrics JSON')
     parser.add_argument('--thor',
                         help='Path to Jetson Thor metrics JSON')
+    parser.add_argument('--intel',
+                        help='Path to Intel Robinson Bay metrics JSON')
     parser.add_argument('--output-dir', default='./output',
                         help='Output directory (default: ./output)')
     args = parser.parse_args()
@@ -1125,10 +1127,11 @@ def main():
     # may be run over any subset (e.g. only the platforms with an
     # optimized run).
     inputs = [(key, path) for key, path in
-              (('amd', args.amd), ('orin', args.orin), ('thor', args.thor))
+              (('amd', args.amd), ('orin', args.orin), ('thor', args.thor),
+               ('intel', args.intel))
               if path]
     if len(inputs) < 2:
-        print('Error: give at least two of --amd, --orin, --thor')
+        print('Error: give at least two of --amd, --orin, --thor, --intel')
         sys.exit(1)
 
     platforms = {}

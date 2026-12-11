@@ -10,6 +10,9 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 AUTONOMY_IMAGE="${AUTONOMY_IMAGE:-opennav_benchmark/robotic_amr_workload:jazzy}"
 VLM_IMAGE="${VLM_IMAGE:-}"
 METRICS_SCRIPT="${METRICS_SCRIPT:-${SCRIPT_DIR}/scripts/capture_system_metrics.py}"
+# Root-owned copy of the metrics script run via a passwordless sudoers rule on platforms
+# whose metrics need root (Intel Robinson Bay). Used automatically when it is installed.
+METRICS_SUDO_SCRIPT="${METRICS_SUDO_SCRIPT:-/usr/local/lib/opennav_benchmark/capture_system_metrics.py}"
 HARDWARE_LOAD_SCRIPT="${HARDWARE_LOAD_SCRIPT:-${SCRIPT_DIR}/scripts/simulated_hardware_load.py}"
 NUM_LIDAR_3D="${NUM_LIDAR_3D:-3}"
 NUM_LIDAR_2D="${NUM_LIDAR_2D:-2}"
@@ -169,6 +172,9 @@ log "  VLM_IMAGE=${VLM_IMAGE:-<disabled>}"
 log "  VLM_PROFILE=${VLM_PROFILE:-<none>}"
 log "  VLM_EXTRA_RUN_ARGS=${VLM_EXTRA_RUN_ARGS[*]:-<none>}"
 log "  METRICS_SCRIPT=${METRICS_SCRIPT:-<disabled>}"
+if [[ -n "${METRICS_SCRIPT}" && -f "${METRICS_SUDO_SCRIPT}" ]]; then
+    log "  METRICS_SUDO_SCRIPT=${METRICS_SUDO_SCRIPT} (root-owned copy, run via sudoers rule)"
+fi
 log "  HARDWARE_LOAD_SCRIPT=${HARDWARE_LOAD_SCRIPT:-<disabled>}"
 log "  NUM_LIDAR_3D=${NUM_LIDAR_3D}, NUM_LIDAR_2D=${NUM_LIDAR_2D}, NUM_RGBD_CAMERAS=${NUM_RGBD_CAMERAS}"
 log "  BENCHMARK_DURATION_SEC=${BENCHMARK_DURATION_SEC}"
@@ -252,9 +258,28 @@ if [[ -n "${METRICS_SCRIPT}" ]]; then
         log "ERROR: METRICS_SCRIPT='${METRICS_SCRIPT}' is not executable"
         exit 1
     fi
-    log "Starting metrics capture: ${METRICS_SCRIPT}"
-    "${METRICS_SCRIPT}" "${RUN_DIR}" "${BENCHMARK_DURATION_SEC}" \
-        > "${RUN_DIR}/metrics.stdout" 2>&1 &
+    if [[ -f "${METRICS_SUDO_SCRIPT}" ]]; then
+        # Installed root-owned copy: run it as root through the sudoers rule
+        METRICS_SUDO_CMD=(sudo -n /usr/bin/python3 -I "${METRICS_SUDO_SCRIPT}")
+        if ! sudo -n -l "${METRICS_SUDO_CMD[@]:2}" "${RUN_DIR}" "${BENCHMARK_DURATION_SEC}" >/dev/null 2>&1; then
+            log "ERROR: ${METRICS_SUDO_SCRIPT} is installed but the passwordless sudoers rule for it is missing."
+            log "       See the metrics capture section of your platform setup doc in docs/platform_setup/."
+            exit 1
+        fi
+        for f in capture_system_metrics.py hardware_platforms.py; do
+            if ! cmp -s "${SCRIPT_DIR}/scripts/${f}" "$(dirname "${METRICS_SUDO_SCRIPT}")/${f}"; then
+                log "WARNING: installed $(dirname "${METRICS_SUDO_SCRIPT}")/${f} differs from the repo copy;"
+                log "         re-run the install step in your platform setup doc to update it."
+            fi
+        done
+        log "Starting metrics capture as root: ${METRICS_SUDO_SCRIPT}"
+        "${METRICS_SUDO_CMD[@]}" "${RUN_DIR}" "${BENCHMARK_DURATION_SEC}" \
+            < /dev/null > "${RUN_DIR}/metrics.stdout" 2>&1 &
+    else
+        log "Starting metrics capture: ${METRICS_SCRIPT}"
+        "${METRICS_SCRIPT}" "${RUN_DIR}" "${BENCHMARK_DURATION_SEC}" \
+            > "${RUN_DIR}/metrics.stdout" 2>&1 &
+    fi
     METRICS_PID=$!
     log "Metrics capture pid: ${METRICS_PID}"
 fi

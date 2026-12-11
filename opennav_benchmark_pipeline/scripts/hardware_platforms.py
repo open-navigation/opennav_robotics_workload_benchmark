@@ -18,11 +18,16 @@
 
 import glob
 import os
+import shutil
+import signal
+import subprocess
+import threading
+import time
 
 
 def detect_platform():
     """Detect the hardware platform. Returns one of:
-    'jetson_orin', 'jetson_thor', 'amd_strix_halo', 'unknown'."""
+    'jetson_orin', 'jetson_thor', 'amd_strix_halo', 'intel_robinson_bay', 'unknown'."""
     # Check for Jetson via device-tree model
     try:
         with open('/proc/device-tree/model', 'r') as f:
@@ -39,10 +44,12 @@ def detect_platform():
     if os.path.exists('/etc/nv_tegra_release'):
         return 'jetson_orin'
 
-    # Check for AMD CPU
+    # Check for Intel or AMD CPU
     try:
         with open('/proc/cpuinfo', 'r') as f:
             cpuinfo = f.read()
+        if 'GenuineIntel' in cpuinfo:
+            return 'intel_robinson_bay'
         if 'AuthenticAMD' in cpuinfo or 'AMD' in cpuinfo:
             return 'amd_strix_halo'
     except (FileNotFoundError, PermissionError):
@@ -98,6 +105,10 @@ class GpuMetrics:
     def collect(self):
         """Return a dict of GPU metrics. Override in subclasses."""
         return {}
+
+    def close(self):
+        """Release any helper processes. Override in subclasses that need it."""
+        pass
 
 
 class AmdGpuMetrics(GpuMetrics):
@@ -568,6 +579,300 @@ class JetsonGpuMetrics(GpuMetrics):
                     (mem_busy / 100.0) * self._mem_bw_max_gbps, 2)
 
         return metrics
+
+
+class IntelGpuMetrics(GpuMetrics):
+    """Collect GPU, memory and power metrics for Intel Robinson Bay (xe iGPU).
+
+    Requires root (the capture runs through a sudoers rule, see the platform
+    setup docs): the xe engine and uncore IMC perf PMUs, RAPL energy counters,
+    the graphics power-plane MSR, other processes' DRM fdinfo, and debugfs.
+
+    Sources were chosen by validating each against a known generated load:
+      gpu_util           xe PMU engine-active/total ticks (CCS, RCS). The RC6
+                         idle residency is not used: the GPU runtime keeps the
+                         GPU awake while a client is loaded, reading ~100% idle.
+      mem_bandwidth_gbps uncore IMC free-running data_read + data_write. A
+                         measured DRAM figure, including GPU traffic.
+      gpu_power_w        RAPL package-0 (whole SoC, CPU + GPU), matching AMD's
+                         gpu_power_w (amdgpu power1_average is SoC on APUs).
+      gpu_gfx_power_w    MSR_PP1_ENERGY_STATUS, the graphics power plane only.
+      gpu_alloc_mb       Sum of xe fdinfo drm-total-* over all GPU clients.
+
+    gpu_mem_used_mb / gpu_mem_total_mb are deliberately not reported. GPU memory
+    is system RAM here, so like Jetson the analysis falls back to ram_* for
+    memory headroom. To keep ram_* honest the driver's TTM page pool, which
+    holds freed GPU pages that psutil still counts as used, is drained once at
+    startup so every run starts from the same baseline.
+    """
+
+    # Peak DRAM bandwidth measured on Robinson Bay with a GPU stream-copy kernel
+    # over incompressible data. Used to express mem_bandwidth_gbps as a percent.
+    PEAK_MEM_BW_GBPS = 125.0
+    ENGINE_CLASSES = {'rcs': 0, 'ccs': 4}
+    MSR_RAPL_POWER_UNIT = 0x606
+    MSR_PP1_ENERGY_STATUS = 0x641
+    TTM_POOL = '/sys/kernel/debug/ttm/page_pool'
+    TTM_POOL_SHRINK = '/sys/kernel/debug/ttm/page_pool_shrink'
+
+    def __init__(self):
+        super().__init__()
+        self._perf = None
+        self._perf_latest = {}
+        self._perf_lock = threading.Lock()
+        self._prev = None
+
+        # Locate the xe device and its primary GT
+        self._dev = None
+        for drv in sorted(glob.glob('/sys/class/drm/card*/device/driver')):
+            if os.path.basename(os.path.realpath(drv)) == 'xe':
+                self._dev = os.path.dirname(drv)
+                break
+        if not self._dev:
+            print('Warning: no Intel xe GPU device found in sysfs')
+        self._gt = os.path.join(self._dev, 'tile0', 'gt0') if self._dev else None
+
+        # RAPL powercap zones by name, with wrap range. psys is skipped: on this
+        # platform it reads ~3 W under full load, which is not plausible.
+        self._rapl = {}
+        for zone in sorted(glob.glob('/sys/class/powercap/intel-rapl:*')):
+            name = self._read_sysfs(os.path.join(zone, 'name'), cast=str)
+            max_range = self._read_sysfs(os.path.join(zone, 'max_energy_range_uj'))
+            if name in ('package-0', 'core', 'dram') and max_range and name not in self._rapl:
+                self._rapl[name] = (os.path.join(zone, 'energy_uj'), max_range)
+
+        self._energy_unit_uj = self._init_msr()
+        npu = self._find_sysfs('/sys/class/accel/accel*/device/npu_busy_time_us')
+        self._npu_busy_path = npu
+        self._drm_fds = []
+        self._drm_fds_scanned = 0.0
+
+        self._drain_ttm_pool()
+        self._start_perf()
+
+    def _init_msr(self):
+        """Energy unit (uJ) for the graphics power-plane MSR, loading msr if needed."""
+        if not os.path.exists('/dev/cpu/0/msr'):
+            subprocess.run(['modprobe', 'msr'], capture_output=True)
+        try:
+            unit = self._read_msr(self.MSR_RAPL_POWER_UNIT)
+            return 1e6 / (1 << ((unit >> 8) & 0x1f))
+        except OSError as e:
+            print(f'Warning: cannot read MSRs (gpu_gfx_power_w unavailable): {e}')
+            return None
+
+    @staticmethod
+    def _read_msr(reg):
+        with open('/dev/cpu/0/msr', 'rb') as f:
+            f.seek(reg)
+            return int.from_bytes(f.read(8), 'little')
+
+    def _ttm_pool_mb(self):
+        """Pages held in the TTM page pool, in MB."""
+        try:
+            with open(self.TTM_POOL, 'r') as f:
+                for line in f:
+                    if line.startswith('total'):
+                        pages = int(line.split(':')[1].split()[0])
+                        return round(pages * os.sysconf('SC_PAGE_SIZE') / (1024 * 1024), 1)
+        except (OSError, ValueError, IndexError):
+            pass
+        return None
+
+    def _drain_ttm_pool(self):
+        """Release freed GPU pages still pooled by the driver (counted as used RAM)."""
+        before = self._ttm_pool_mb()
+        if before is None:
+            print(f'Warning: cannot read {self.TTM_POOL}; TTM page pool not drained')
+            return
+        # Each read of page_pool_shrink frees one batch; repeat until empty
+        for i in range(20000):
+            try:
+                with open(self.TTM_POOL_SHRINK, 'r') as f:
+                    f.read()
+            except OSError as e:
+                print(f'Warning: cannot shrink TTM page pool: {e}')
+                break
+            if i % 500 == 499 and (self._ttm_pool_mb() or 0) < 100:
+                break
+        print(f'Drained TTM page pool: {before} MB -> {self._ttm_pool_mb()} MB')
+
+    def _start_perf(self):
+        """Start one long-running `perf stat -I 1000` for GPU engines and IMC."""
+        events = {}
+        if self._dev:
+            pmu = 'xe_' + os.path.basename(os.path.realpath(self._dev)).replace(':', '_')
+            if os.path.isdir(f'/sys/bus/event_source/devices/{pmu}'):
+                engines = os.listdir(os.path.join(self._gt, 'engines'))
+                for eng, cls in self.ENGINE_CLASSES.items():
+                    if eng in engines:
+                        cfg = f'gt=0,engine_class={cls},engine_instance=0'
+                        events[f'{eng}_active'] = f'{pmu}/engine-active-ticks,{cfg}/'
+                        events[f'{eng}_total'] = f'{pmu}/engine-total-ticks,{cfg}/'
+        for imc in sorted(glob.glob('/sys/bus/event_source/devices/uncore_imc_free_running_*')):
+            idx = imc.rsplit('_', 1)[1]
+            name = os.path.basename(imc)
+            events[f'imc{idx}_read'] = f'{name}/data_read/'
+            events[f'imc{idx}_write'] = f'{name}/data_write/'
+        perf = shutil.which('perf')
+        if not events or not perf:
+            print('Warning: perf or PMUs unavailable; gpu_util and mem_bandwidth_gbps disabled')
+            return
+        self._perf_events = {v: k for k, v in events.items()}
+        try:
+            self._perf = subprocess.Popen(
+                [perf, 'stat', '-a', '-I', '1000', '-x', ';', '-e', ','.join(events.values())],
+                stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True,
+                preexec_fn=_die_with_parent)
+        except OSError as e:
+            print(f'Warning: cannot start perf: {e}')
+            return
+        threading.Thread(target=self._read_perf, daemon=True).start()
+
+    def _read_perf(self):
+        """Keep the most recent complete perf interval (values in MiB or ticks)."""
+        interval, current = None, {}
+        for line in self._perf.stderr:
+            parts = line.strip().split(';')
+            if len(parts) < 4 or parts[0].startswith('#'):
+                if 'not supported' in line or 'Permission' in line or 'Error' in line:
+                    print(f'Warning: perf: {line.strip()}')
+                continue
+            if parts[0] != interval:
+                interval, current = parts[0], {}
+            key = self._perf_events.get(parts[3])
+            try:
+                current[key] = float(parts[1])
+            except ValueError:
+                continue
+            # Publish as soon as the interval is complete, not when the next one starts
+            if len(current) == len(self._perf_events):
+                with self._perf_lock:
+                    self._perf_latest = dict(current)
+
+    def _scan_drm_fds(self):
+        """Find fdinfo paths of open DRM file descriptors across all processes."""
+        fds = []
+        for fd in glob.glob('/proc/[0-9]*/fd/*'):
+            try:
+                if os.readlink(fd).startswith('/dev/dri/'):
+                    fds.append(fd.replace('/fd/', '/fdinfo/'))
+            except OSError:
+                continue
+        self._drm_fds = fds
+        self._drm_fds_scanned = time.monotonic()
+
+    def _gpu_alloc_mb(self):
+        """Sum xe fdinfo drm-total-* memory over every GPU client."""
+        # A full /proc fd scan is costly with many ROS processes; rescan every 10s
+        if time.monotonic() - self._drm_fds_scanned > 10.0:
+            self._scan_drm_fds()
+        units = {'KiB': 1 / 1024, 'MiB': 1, 'GiB': 1024}
+        total_mb, seen, found = 0.0, set(), False
+        for path in self._drm_fds:
+            try:
+                with open(path, 'r') as f:
+                    info = dict(l.split(':\t', 1) for l in f.read().splitlines() if ':\t' in l)
+            except OSError:
+                continue
+            client = info.get('drm-client-id')
+            if info.get('drm-driver') != 'xe' or client in seen:
+                continue
+            seen.add(client)
+            found = True
+            for key, val in info.items():
+                # drm-total-<region> is memory; drm-total-cycles-<engine> is a GPU timestamp
+                if key.startswith('drm-total-') and not key.startswith('drm-total-cycles-'):
+                    num, *unit = val.split()
+                    total_mb += int(num) * units.get(unit[0] if unit else 'KiB', 1 / 1024)
+        return round(total_mb, 1) if found else 0.0
+
+    def _sample_counters(self):
+        sample = {'t': time.monotonic()}
+        for name, (path, _) in self._rapl.items():
+            sample[f'rapl_{name}'] = self._read_sysfs(path)
+        if self._energy_unit_uj is not None:
+            try:
+                raw = self._read_msr(self.MSR_PP1_ENERGY_STATUS) & 0xffffffff
+                sample['gfx_uj'] = raw * self._energy_unit_uj
+            except OSError:
+                sample['gfx_uj'] = None
+        if self._npu_busy_path:
+            sample['npu_us'] = self._read_sysfs(self._npu_busy_path)
+        return sample
+
+    def collect(self):
+        metrics = {}
+        if self._gt:
+            val = self._read_sysfs(os.path.join(self._gt, 'freq0', 'act_freq'))
+            if val is not None:
+                metrics['gpu_clock_mhz'] = val
+            val = self._read_sysfs(os.path.join(self._gt, 'freq0', 'throttle', 'status'))
+            if val is not None:
+                metrics['gpu_throttle'] = val
+
+        # GPU engine busy and DRAM bandwidth from the latest complete perf interval
+        with self._perf_lock:
+            perf = dict(self._perf_latest)
+        if perf:
+            utils = {}
+            for eng in self.ENGINE_CLASSES:
+                total = perf.get(f'{eng}_total')
+                if total:
+                    utils[eng] = round(perf.get(f'{eng}_active', 0) / total * 100, 1)
+                    metrics[f'gpu_util_{eng}'] = utils[eng]
+            if utils:
+                # Busiest engine: SYCL/OpenCL compute runs on CCS, Vulkan may use RCS
+                metrics['gpu_util'] = max(utils.values())
+            mib = 1024 * 1024 / 1e9
+            read = sum(v for k, v in perf.items() if k.endswith('_read')) * mib
+            write = sum(v for k, v in perf.items() if k.endswith('_write')) * mib
+            metrics['mem_read_gbps'] = round(read, 2)
+            metrics['mem_write_gbps'] = round(write, 2)
+            metrics['mem_bandwidth_gbps'] = round(read + write, 2)
+            metrics['mem_busy_percent'] = round((read + write) / self.PEAK_MEM_BW_GBPS * 100, 1)
+
+        # Energy counters -> average power over the interval since the last sample
+        curr = self._sample_counters()
+        prev, self._prev = self._prev, curr
+        if prev:
+            dt = curr['t'] - prev['t']
+            for name, (_, max_range) in self._rapl.items():
+                a, b = prev.get(f'rapl_{name}'), curr.get(f'rapl_{name}')
+                if a is not None and b is not None and dt > 0:
+                    watts = ((b - a) if b >= a else (b + max_range - a)) / dt / 1e6
+                    key = 'gpu_power_w' if name == 'package-0' else f'power_{name}_w'
+                    metrics[key] = round(watts, 2)
+            a, b = prev.get('gfx_uj'), curr.get('gfx_uj')
+            if a is not None and b is not None and dt > 0:
+                wrap = (1 << 32) * self._energy_unit_uj
+                metrics['gpu_gfx_power_w'] = round(((b - a) if b >= a else (b + wrap - a)) / dt / 1e6, 2)
+            a, b = prev.get('npu_us'), curr.get('npu_us')
+            if a is not None and b is not None and dt > 0:
+                metrics['npu_util'] = round((b - a) / (dt * 1e6) * 100, 1)
+
+        metrics['gpu_alloc_mb'] = self._gpu_alloc_mb()
+        pool = self._ttm_pool_mb()
+        if pool is not None:
+            metrics['gpu_pool_mb'] = pool
+        return metrics
+
+    def close(self):
+        if self._perf and self._perf.poll() is None:
+            self._perf.terminate()
+            try:
+                self._perf.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                self._perf.kill()
+
+
+def _die_with_parent():
+    """Child preexec: receive SIGTERM if the capture process dies (prctl PR_SET_PDEATHSIG)."""
+    try:
+        import ctypes
+        ctypes.CDLL('libc.so.6', use_errno=True).prctl(1, signal.SIGTERM)
+    except OSError:
+        pass
 
 
 if __name__ == '__main__':

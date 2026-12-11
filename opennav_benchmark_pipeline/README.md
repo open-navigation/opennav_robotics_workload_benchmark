@@ -137,9 +137,9 @@ python opennav_benchmark_analysis/analyze_single_run.py \
 
 This generates interactive Plotly charts (CPU, GPU, RAM, thermals, I/O, etc.) and an HTML report under `output/run_<unix_ts>/report.html`.
 
-### Cross-platform comparison (all 3 platforms)
+### Cross-platform comparison (all 4 platforms)
 
-To compare benchmark results across the AMD Strix Halo, NVIDIA Jetson Orin, and NVIDIA Jetson Thor platforms, provide each platform's metrics file:
+To compare benchmark results across the AMD Strix Halo, NVIDIA Jetson Orin, NVIDIA Jetson Thor, and Intel Robinson Bay platforms, provide each platform's metrics file:
 
 ```bash
 cd /path/to/opennav_robotics_workload_benchmark
@@ -152,3 +152,13 @@ python opennav_benchmark_analysis/compare_platforms.py \
 ```
 
 This generates side-by-side comparison charts (resource headroom, compute efficiency, thermals, power-per-watt, radar plots, etc.) and an HTML report at `output/comparison/report.html`.
+
+Any subset of two or more platforms can be compared. The AI workload optimized runs exist for AMD Strix Halo, Jetson Thor, and Intel Robinson Bay (Orin has no optimized configuration), so compare those three by omitting `--orin`:
+
+```bash
+python opennav_benchmark_analysis/compare_platforms.py \
+  --amd   opennav_benchmark_logs/max_power_optimized/amd_strix_halo_optimized/system_metrics.json \
+  --thor  opennav_benchmark_logs/max_power_optimized/jetson_thor_optimized/system_metrics.json \
+  --intel opennav_benchmark_logs/max_power_optimized/intel_robinson_bay_optimized/system_metrics.json \
+  --output-dir ./output/max_power_optimized
+```

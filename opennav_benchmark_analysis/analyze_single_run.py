@@ -136,6 +136,13 @@ def plot_gpu_utilization(df, metadata):
         'gpu_mem_used_mb': ('GPU Memory Used (MB)', '#EF553B'),
         'gpu_clock_mhz': ('GPU Clock (MHz)', '#AB63FA'),
     }
+    # Intel Robinson Bay has no VRAM; its GPU memory is the driver allocations
+    if 'gpu_mem_used_mb' not in df.columns and 'gpu_alloc_mb' in df.columns:
+        gpu_metrics = {
+            'gpu_util': gpu_metrics['gpu_util'],
+            'gpu_alloc_mb': (get_metric_label('gpu_alloc_mb'), '#EF553B'),
+            'gpu_clock_mhz': gpu_metrics['gpu_clock_mhz'],
+        }
     available = {k: v for k, v in gpu_metrics.items() if k in df.columns}
     if not available:
         return None
@@ -268,6 +275,15 @@ def plot_power_thermal(df, metadata):
             x=df['elapsed_sec'], y=df[power_col],
             mode='lines', name=get_metric_label(power_col),
             line=dict(color='#EF553B', width=2),
+        ), secondary_y=False)
+        has_data = True
+
+    # GPU-only power alongside the SoC package power (Intel Robinson Bay)
+    if 'gpu_gfx_power_w' in df.columns:
+        fig.add_trace(go.Scatter(
+            x=df['elapsed_sec'], y=df['gpu_gfx_power_w'],
+            mode='lines', name=get_metric_label('gpu_gfx_power_w'),
+            line=dict(color='#AB63FA', width=2, dash='dash'),
         ), secondary_y=False)
         has_data = True
 
@@ -441,8 +457,19 @@ def plot_rolling_stability(df, metadata, window=30):
 
 
 def plot_thermal_throttling(df, metadata):
-    """Overlay GPU clock speed against temperature to detect thermal throttling."""
-    if 'gpu_clock_mhz' not in df.columns or 'gpu_temp' not in df.columns:
+    """Overlay GPU clock speed against temperature to detect thermal throttling.
+
+    Intel Robinson Bay exposes no GPU temperature sensor, but its driver reports
+    throttling directly (gpu_throttle), so it is plotted against the package
+    temperature (cpu_temp) with the driver-flagged throttle events marked.
+    """
+    if 'gpu_clock_mhz' not in df.columns:
+        return None
+    if 'gpu_temp' in df.columns:
+        temp_col, temp_name = 'gpu_temp', 'GPU Temp (°C)'
+    elif 'gpu_throttle' in df.columns and 'cpu_temp' in df.columns:
+        temp_col, temp_name = 'cpu_temp', 'Package Temp (°C)'
+    else:
         return None
 
     fig = make_subplots(specs=[[{"secondary_y": True}]])
@@ -454,14 +481,17 @@ def plot_thermal_throttling(df, metadata):
     ), secondary_y=False)
 
     fig.add_trace(go.Scatter(
-        x=df['elapsed_sec'], y=df['gpu_temp'],
-        mode='lines', name='GPU Temp (°C)',
+        x=df['elapsed_sec'], y=df[temp_col],
+        mode='lines', name=temp_name,
         line=dict(color='#EF553B', width=2),
     ), secondary_y=True)
 
-    # Detect potential throttle events: clock drops > 10% from rolling max
-    rolling_max = df['gpu_clock_mhz'].rolling(window=30, min_periods=1).max()
-    throttle_mask = df['gpu_clock_mhz'] < (rolling_max * 0.9)
+    if temp_col == 'gpu_temp':
+        # Detect potential throttle events: clock drops > 10% from rolling max
+        rolling_max = df['gpu_clock_mhz'].rolling(window=30, min_periods=1).max()
+        throttle_mask = df['gpu_clock_mhz'] < (rolling_max * 0.9)
+    else:
+        throttle_mask = df['gpu_throttle'].fillna(0) > 0
     if throttle_mask.any():
         throttle_times = df.loc[throttle_mask, 'elapsed_sec']
         throttle_clocks = df.loc[throttle_mask, 'gpu_clock_mhz']

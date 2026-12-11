@@ -69,3 +69,36 @@ llama.cpp version: the gemma4 architecture requires a recent llama.cpp build (th
 - `llama-server -hf` downloads the GGUF and its vision projector (`mmproj`) into
   `LLAMA_CACHE` (set to `/root/.cache/huggingface` in the image). The run command's
   `-v $PWD/llamacpp_cache:/root/.cache` mount (section 7) persists these across restarts.
+
+---
+
+## 4. Metrics Capture
+
+The metrics capture script needs `psutil`:
+
+```bash
+sudo apt install python3-psutil
+```
+
+On Intel Robinson Bay the GPU, memory-bandwidth and power metrics need root (perf PMUs, RAPL, MSRs, DRM
+fdinfo and debugfs). `run_benchmark.sh` runs a root-owned copy of the capture script through a passwordless
+sudoers rule limited to that one command. Run from the repository root:
+
+```bash
+# Install root-owned copies of the capture scripts (re-run after pulling changes to them;
+# run_benchmark.sh warns when the installed copy differs from the repository)
+sudo install -d -m 0755 /usr/local/lib/opennav_benchmark
+sudo install -m 0755 -o root -g root \
+  opennav_benchmark_pipeline/scripts/capture_system_metrics.py \
+  opennav_benchmark_pipeline/scripts/hardware_platforms.py \
+  /usr/local/lib/opennav_benchmark/
+
+# Allow your user to run only that script as root without a password
+echo "$USER ALL=(root) NOPASSWD: /usr/bin/python3 -I /usr/local/lib/opennav_benchmark/capture_system_metrics.py *" \
+  | sudo tee /etc/sudoers.d/opennav-benchmark-metrics
+sudo chmod 0440 /etc/sudoers.d/opennav-benchmark-metrics
+sudo visudo -cf /etc/sudoers.d/opennav-benchmark-metrics
+
+# Verify: should print the allowed command without asking for a password
+sudo -n -l /usr/bin/python3 -I /usr/local/lib/opennav_benchmark/capture_system_metrics.py
+```

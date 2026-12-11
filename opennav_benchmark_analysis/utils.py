@@ -69,6 +69,17 @@ METRIC_LABELS = {
     'gpu_effective_throughput': 'GPU Effective Throughput (GHz)',
     'npu_util': 'NPU Utilization (%)',
     'cores_active_percent': 'Active Cores (%)',
+    # Intel Robinson Bay (see IntelGpuMetrics in hardware_platforms.py)
+    'gpu_gfx_power_w': 'GPU Power — Graphics Plane (W)',
+    'gpu_alloc_mb': 'GPU Allocated Memory (MB)',
+    'gpu_pool_mb': 'GPU Driver Page Pool (MB)',
+    'gpu_util_ccs': 'GPU Compute Engine Utilization (%)',
+    'gpu_util_rcs': 'GPU Render Engine Utilization (%)',
+    'gpu_throttle': 'GPU Throttle Status',
+    'mem_read_gbps': 'Memory Read Bandwidth (GB/s)',
+    'mem_write_gbps': 'Memory Write Bandwidth (GB/s)',
+    'power_core_w': 'CPU Core Power (W)',
+    'power_dram_w': 'DRAM Power (W)',
 }
 
 # Platform display names
@@ -76,6 +87,7 @@ PLATFORM_LABELS = {
     'amd_strix_halo': 'AMD Strix Halo',
     'jetson_orin': 'NVIDIA Jetson Orin',
     'jetson_thor': 'NVIDIA Jetson Thor',
+    'intel_robinson_bay': 'Intel Robinson Bay',
 }
 
 

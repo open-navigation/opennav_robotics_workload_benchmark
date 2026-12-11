@@ -37,7 +37,8 @@ import time
 import psutil
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from hardware_platforms import detect_platform, AmdGpuMetrics, JetsonGpuMetrics
+from hardware_platforms import (
+    detect_platform, AmdGpuMetrics, IntelGpuMetrics, JetsonGpuMetrics)
 
 
 def _read_cpufreq_sysfs_mean_mhz():
@@ -161,6 +162,9 @@ def write_json(filepath, data):
     tmp = filepath + '.tmp'
     with open(tmp, 'w') as f:
         json.dump(data, f, indent=2)
+    # When run as root through sudo (Intel Robinson Bay), hand the file back to the caller
+    if os.geteuid() == 0 and 'SUDO_UID' in os.environ:
+        os.chown(tmp, int(os.environ['SUDO_UID']), int(os.environ['SUDO_GID']))
     os.replace(tmp, filepath)
 
 
@@ -184,6 +188,8 @@ def main():
         gpu = AmdGpuMetrics()
     elif platform in ('jetson_orin', 'jetson_thor'):
         gpu = JetsonGpuMetrics(variant=platform)
+    elif platform == 'intel_robinson_bay':
+        gpu = IntelGpuMetrics()
     else:
         raise RuntimeError(
             f"Unsupported platform: '{platform}'. "
@@ -245,6 +251,8 @@ def main():
             time.sleep(sleep_time)
 
         elapsed += 1
+
+    gpu.close()
 
     # Final write
     output['end_time'] = int(time.time())
