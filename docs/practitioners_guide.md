@@ -46,6 +46,7 @@ For example we set it up as:
 * Thor to `10.2.1.10`
 * Orin to `10.2.1.20`
 * Strix Halo to `10.2.1.30`
+* Robinson Bay to `10.2.1.50`
 * Developer or Simulation Machine `10.2.1.40`
 
 4. Build all 3 Dockerfiles using the instructions in the `opennav_benchmark_pipeline/README.md`

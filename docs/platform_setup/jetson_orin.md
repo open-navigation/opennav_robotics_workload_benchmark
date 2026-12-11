@@ -6,7 +6,7 @@ on `http://localhost:8080/v1`, which the benchmark's
 [`vlm_params.yaml`](https://github.com/open-navigation/opennav_robotics_workload_benchmark/blob/main/opennav_benchmark_ai_workload/opennav_benchmark_vlm/config/vlm_params.yaml)
 already targets out of the box.
 
-> Benchmark note: All three platforms (AMD, Jetson Orin, Jetson Thor) run the
+> Benchmark note: All four platforms (AMD Strix Halo, Jetson Orin, Jetson Thor, Intel Robinson Bay)) run the
 > *identical* model `ggml-org/gemma-4-31B-it-GGUF:Q4_K_M` through `llama-server`.
 > Keep the model and quant identical across platforms for a valid 1:1 comparison.
 
