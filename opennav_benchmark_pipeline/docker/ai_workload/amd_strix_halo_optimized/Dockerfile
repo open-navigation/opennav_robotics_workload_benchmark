@@ -1,9 +1,7 @@
 # Optimized Gemma-4 31B VLM server for AMD Strix Halo using vLLM, speculative decoding.
 #
-# Base image, using latest bleeding-edge version of the ROCm vLLM image
-# Exact library versions for reproduction can be found in the ROCm vLLM repository docs: https://github.com/ROCm/vllm/tree/gfx11#getting-started
-# Use vllm/vllm-openai-rocm:latest for released version after Feb'27 (bleeding-edge updates merged)
-FROM ghcr.io/rocm/vllm/gfx11:latest
+# Base image
+FROM vllm/vllm-openai-rocm:v0.35.0
 
 # Ensure HuggingFace downloads land in the mounted cache volume.
 ENV HF_HOME=/root/.cache/huggingface
@@ -24,5 +22,6 @@ ENTRYPOINT ["vllm", "serve", "cyankiwi/gemma-4-31B-it-AWQ-4bit", \
     "--enable-auto-tool-choice", \
     "--reasoning-parser", "gemma4", \
     "--tool-call-parser", "gemma4", \
-    "--mm-encoder-attn-backend", "TRITON_ATTN", \
-    "--speculative-config", "{\"method\":\"mtp\",\"model\":\"google/gemma-4-31B-it-assistant\",\"num_speculative_tokens\":3}"]
+    "--mm-encoder-attn-backend", "ROCM_RDNA_ATTN", \
+    "--speculative-config", "{\"method\":\"mtp\",\"model\":\"google/gemma-4-31B-it-assistant\",\"num_speculative_tokens\":3}", \
+    "--attention-backend", "ROCM_RDNA_ATTN"]
