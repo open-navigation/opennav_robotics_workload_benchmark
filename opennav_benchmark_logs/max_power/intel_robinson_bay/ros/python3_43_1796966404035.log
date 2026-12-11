@@ -1,0 +1,41 @@
+[INFO] [1796966404.111802691] [vlm_node]: Subscribed to image topic: /camera_front/image
+[INFO] [1796966410.187271644] [vlm_node]: Goal received with prompt: Check if there are any small hazards on the ground that would cause harm to the robot if it navigated over it OR the area is blocked by large objects that make it impassable. If so respond only yes. Otherwise, respond no.
+[INFO] [1796966497.450753413] [vlm_node]: Completed prompt: "Check if there are any small hazards on the ground that would cause harm to the robot if it navigated over it OR the area is blocked by large objects that make it impassable. If so respond only yes. Otherwise, respond no." with response: False
+[INFO] [1796966497.451071954] [vlm_node]: VLM_QUERY|QueryBool|success|87.27|1|
+[INFO] [1796966497.462941925] [vlm_node]: Goal received with prompt: Is this space too crowded by people or working machinery to move though safely? If so, respond only yes. Otherwise respond no.
+[INFO] [1796966526.175737446] [vlm_node]: Completed prompt: "Is this space too crowded by people or working machinery to move though safely? If so, respond only yes. Otherwise respond no." with response: False
+[INFO] [1796966526.175984044] [vlm_node]: VLM_QUERY|QueryBool|success|28.71|1|
+[INFO] [1796966529.273166001] [vlm_node]: Goal received with prompt: Check if there are any small hazards on the ground that would cause harm to the robot if it navigated over it OR the area is blocked by large objects that make it impassable. If so respond only yes. Otherwise, respond no.
+[INFO] [1796966569.366431926] [vlm_node]: Goal received with prompt: Check if there are any small hazards on the ground that would cause harm to the robot if it navigated over it OR the area is blocked by large objects that make it impassable. If so respond only yes. Otherwise, respond no.
+[WARN] [1796966620.573475036] [vlm_node]: VLM request failed on attempt 1: Request timed out.
+[INFO] [1796966620.574087033] [vlm_node]: VLM_QUERY|QueryBool|error|91.30|1|Request timed out.
+[WARN] [1796966660.725211442] [vlm_node]: VLM request failed on attempt 1: Request timed out.
+[INFO] [1796966660.725667800] [vlm_node]: VLM_QUERY|QueryBool|error|91.36|1|Request timed out.
+[INFO] [1796966660.747080711] [vlm_node]: Goal received with prompt: Is this space too crowded by people or working machinery to move though safely? If so, respond only yes. Otherwise respond no.
+[INFO] [1796966698.486247179] [vlm_node]: Goal received with prompt: Check if there are any small hazards on the ground that would cause harm to the robot if it navigated over it OR the area is blocked by large objects that make it impassable. If so respond only yes. Otherwise, respond no.
+[INFO] [1796966713.833302635] [vlm_node]: Completed prompt: "Is this space too crowded by people or working machinery to move though safely? If so, respond only yes. Otherwise respond no." with response: False
+[INFO] [1796966713.833553301] [vlm_node]: VLM_QUERY|QueryBool|success|53.09|1|
+[INFO] [1796966769.469946661] [vlm_node]: Goal received with prompt: Check if there are any small hazards on the ground that would cause harm to the robot if it navigated over it OR the area is blocked by large objects that make it impassable. If so respond only yes. Otherwise, respond no.
+[INFO] [1796966784.741821185] [vlm_node]: Completed prompt: "Check if there are any small hazards on the ground that would cause harm to the robot if it navigated over it OR the area is blocked by large objects that make it impassable. If so respond only yes. Otherwise, respond no." with response: True
+[INFO] [1796966784.742068860] [vlm_node]: VLM_QUERY|QueryBool|success|86.26|1|
+[WARN] [1796966860.917806229] [vlm_node]: VLM request failed on attempt 1: Request timed out.
+[INFO] [1796966860.918203670] [vlm_node]: VLM_QUERY|QueryBool|error|91.45|1|Request timed out.
+[INFO] [1796966864.913388937] [vlm_node]: Goal received with prompt: Check if there are any small hazards on the ground that would cause harm to the robot if it navigated over it OR the area is blocked by large objects that make it impassable. If so respond only yes. Otherwise, respond no.
+[INFO] [1796966934.096583923] [vlm_node]: Goal received with prompt: Check if there are any small hazards on the ground that would cause harm to the robot if it navigated over it OR the area is blocked by large objects that make it impassable. If so respond only yes. Otherwise, respond no.
+[WARN] [1796966956.227753828] [vlm_node]: VLM request failed on attempt 1: Request timed out.
+[INFO] [1796966956.228139843] [vlm_node]: VLM_QUERY|QueryBool|error|91.32|1|Request timed out.
+[INFO] [1796967017.728314567] [vlm_node]: Goal received with prompt: Check if there are any small hazards on the ground that would cause harm to the robot if it navigated over it OR the area is blocked by large objects that make it impassable. If so respond only yes. Otherwise, respond no.
+[WARN] [1796967025.609270690] [vlm_node]: VLM request failed on attempt 1: Request timed out.
+[INFO] [1796967025.609722826] [vlm_node]: VLM_QUERY|QueryBool|error|91.51|1|Request timed out.
+[INFO] [1796967031.952043983] [vlm_node]: Goal received with prompt: Check if there are any small hazards on the ground that would cause harm to the robot if it navigated over it OR the area is blocked by large objects that make it impassable. If so respond only yes. Otherwise, respond no.
+[INFO] [1796967076.334352979] [vlm_node]: Completed prompt: "Check if there are any small hazards on the ground that would cause harm to the robot if it navigated over it OR the area is blocked by large objects that make it impassable. If so respond only yes. Otherwise, respond no." with response: False
+[INFO] [1796967076.334605657] [vlm_node]: VLM_QUERY|QueryBool|success|58.61|1|
+[INFO] [1796967119.357925042] [vlm_node]: Goal received with prompt: Check if there are any small hazards on the ground that would cause harm to the robot if it navigated over it OR the area is blocked by large objects that make it impassable. If so respond only yes. Otherwise, respond no.
+[WARN] [1796967123.264596217] [vlm_node]: VLM request failed on attempt 1: Request timed out.
+[INFO] [1796967123.264940757] [vlm_node]: VLM_QUERY|QueryBool|error|91.31|1|Request timed out.
+[INFO] [1796967182.573384201] [vlm_node]: Goal received with prompt: Check if there are any small hazards on the ground that would cause harm to the robot if it navigated over it OR the area is blocked by large objects that make it impassable. If so respond only yes. Otherwise, respond no.
+[WARN] [1796967210.715731002] [vlm_node]: VLM request failed on attempt 1: Request timed out.
+[INFO] [1796967210.716117304] [vlm_node]: VLM_QUERY|QueryBool|error|91.36|1|Request timed out.
+[INFO] [1796967268.445078082] [vlm_node]: Goal received with prompt: Check if there are any small hazards on the ground that would cause harm to the robot if it navigated over it OR the area is blocked by large objects that make it impassable. If so respond only yes. Otherwise, respond no.
+[WARN] [1796967274.027722152] [vlm_node]: VLM request failed on attempt 1: Request timed out.
+[INFO] [1796967274.028091757] [vlm_node]: VLM_QUERY|QueryBool|error|91.46|1|Request timed out.

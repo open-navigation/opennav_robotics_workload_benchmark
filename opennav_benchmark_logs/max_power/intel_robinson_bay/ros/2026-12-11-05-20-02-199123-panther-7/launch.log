@@ -1,0 +1,33 @@
+1796966402.2006719 [INFO] [launch]: All log files can be found below /root/.ros/log/2026-12-11-05-20-02-199123-panther-7
+1796966402.2008891 [INFO] [launch]: Default logging verbosity is set to INFO
+1796966403.0109000 [INFO] [laserscan_merger.py-1]: process started with pid [41]
+1796966403.0109766 [INFO] [component_container_isolated-2]: process started with pid [42]
+1796966403.0110126 [INFO] [vlm_node-3]: process started with pid [43]
+1796966403.0110407 [INFO] [robot_mission_runner-4]: process started with pid [44]
+1796966403.2804704 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/map_server' in container '/nav2_container'
+1796966403.2968895 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/amcl' in container '/nav2_container'
+1796966403.3222630 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/controller_server' in container '/nav2_container'
+1796966403.3389294 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/lifecycle_manager_localization' in container '/nav2_container'
+1796966403.3487763 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/smoother_server' in container '/nav2_container'
+1796966403.3611217 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/planner_server' in container '/nav2_container'
+1796966403.3749144 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/route_server' in container '/nav2_container'
+1796966403.3851161 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/behavior_server' in container '/nav2_container'
+1796966403.3996134 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/bt_navigator' in container '/nav2_container'
+1796966403.4125960 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/waypoint_follower' in container '/nav2_container'
+1796966403.4196057 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/velocity_smoother' in container '/nav2_container'
+1796966403.4330423 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/collision_monitor' in container '/nav2_container'
+1796966403.4445939 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/docking_server' in container '/nav2_container'
+1796966403.4489989 [INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/lifecycle_manager_navigation' in container '/nav2_container'
+1796967322.2190049 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+1796967322.9345222 [INFO] [robot_mission_runner-4]: sending signal 'SIGINT' to process[robot_mission_runner-4]
+1796967322.9349229 [INFO] [vlm_node-3]: sending signal 'SIGINT' to process[vlm_node-3]
+1796967322.9351795 [INFO] [component_container_isolated-2]: sending signal 'SIGINT' to process[component_container_isolated-2]
+1796967322.9354362 [INFO] [laserscan_merger.py-1]: sending signal 'SIGINT' to process[laserscan_merger.py-1]
+1796967323.2072625 [ERROR] [laserscan_merger.py-1]: process has died [pid 41, exit code -2, cmd '/root/ws/install/opennav_benchmark_nav2/lib/opennav_benchmark_nav2/laserscan_merger.py --ros-args -r __node:=laserscan_merger --params-file /root/ws/install/opennav_benchmark_nav2/share/opennav_benchmark_nav2/config/nav2_params.yaml --params-file /tmp/launch_params_3qnn88dq'].
+1796967323.2854676 [ERROR] [robot_mission_runner-4]: process has died [pid 44, exit code -2, cmd '/root/ws/install/opennav_benchmark_mission_dispatcher/lib/opennav_benchmark_mission_dispatcher/robot_mission_runner --ros-args -r __node:=robot_mission_runner --params-file /tmp/launch_params_3jjvm9is'].
+1796967323.8713777 [ERROR] [component_container_isolated-2]: process has died [pid 42, exit code -6, cmd '/opt/ros/jazzy/lib/rclcpp_components/component_container_isolated --ros-args --log-level info --ros-args -r __node:=nav2_container --params-file /tmp/launch_params_02vz5w7x --params-file /tmp/launch_params_td49ms00 -r /tf:=tf -r /tf_static:=tf_static'].
+1796967327.9393711 [ERROR] [vlm_node-3]: process[vlm_node-3] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+1796967327.9397061 [INFO] [vlm_node-3]: sending signal 'SIGTERM' to process[vlm_node-3]
+1796967332.9405105 [ERROR] [vlm_node-3]: process[vlm_node-3] failed to terminate '10.0' seconds after receiving 'SIGTERM', escalating to 'SIGKILL'
+1796967332.9408333 [INFO] [vlm_node-3]: sending signal 'SIGKILL' to process[vlm_node-3]
+1796967332.9502728 [ERROR] [vlm_node-3]: process has died [pid 43, exit code -9, cmd '/root/ws/install/opennav_benchmark_vlm/lib/opennav_benchmark_vlm/vlm_node --ros-args -r __node:=vlm_node --params-file /root/ws/install/opennav_benchmark_vlm/share/opennav_benchmark_vlm/config/vlm_params.yaml --params-file /tmp/launch_params_d83c61e7'].

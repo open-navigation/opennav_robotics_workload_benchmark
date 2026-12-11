@@ -1,0 +1,6 @@
+Detected platform: intel_robinson_bay
+Drained TTM page pool: 53.0 MB -> 0.0 MB
+Writing metrics to: /home/opennav/opennav_robotics_workload_benchmark/opennav_benchmark_logs/run_1796966399/system_metrics.json
+Capturing metrics every 1s for 900s...
+Received signal 15, shutting down...
+Metrics capture complete. 900 samples written to /home/opennav/opennav_robotics_workload_benchmark/opennav_benchmark_logs/run_1796966399/system_metrics.json

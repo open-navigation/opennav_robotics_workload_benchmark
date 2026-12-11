@@ -1,0 +1,205 @@
+[WARN] [1796966403.343505195] [rcl.logging_rosout]: Publisher already registered for node name: 'robot_mission_runner'. If this is due to multiple nodes with the same name then all logs for the logger named 'robot_mission_runner' will go out over the existing publisher. As soon as any node with that name is destructed it will unregister the publisher, preventing any further logs for that name from being published on the rosout topic.
+[INFO] [1796966403.564092775] [robot_mission_runner]: Sending initial pose...
+[INFO] [1796966403.564383194] [robot_mission_runner]: Publishing Initial Pose
+[INFO] [1796966406.565837274] [robot_mission_runner]: Waiting for Nav2 to become active...
+[INFO] [1796966408.577949739] [robot_mission_runner]: Nav2 is ready for use!
+[INFO] [1796966408.578712499] [robot_mission_runner]: Nav2 up, picking benchmark node started!
+[INFO] [1796966408.617246332] [robot_mission_runner]: Waiting for 'UndockRobot' action server
+[INFO] [1796966408.618552603] [robot_mission_runner]: Undocking from dock of type: simple_charging_dock...
+[INFO] [1796966408.622692107] [robot_mission_runner]: Backing up 0.5 m at 0.4 m/s....
+[INFO] [1796966410.126374903] [robot_mission_runner]: Picking from {'x': -8.0, 'y': -52.55, 'yaw': 1.5708}, dropping at {'x': -35.5, 'y': -36.7, 'yaw': 1.5708}...
+[INFO] [1796966410.127126184] [robot_mission_runner]: Navigating to pick, attempt 1/3...
+[INFO] [1796966410.177546866] [robot_mission_runner]: Navigating to goal: -8.0 -52.55...
+[INFO] [1796966415.292057809] [robot_mission_runner]: Pose: (61.90, 35.56), Elapsed: 5s, ETA: 288s, Dist remaining: 146.12m
+[INFO] [1796966420.304265466] [robot_mission_runner]: Pose: (59.76, 29.81), Elapsed: 10s, ETA: 93s, Dist remaining: 139.58m
+[INFO] [1796966425.317408221] [robot_mission_runner]: Pose: (60.06, 22.30), Elapsed: 15s, ETA: 88s, Dist remaining: 132.04m
+[INFO] [1796966430.331051137] [robot_mission_runner]: Pose: (60.13, 14.79), Elapsed: 20s, ETA: 83s, Dist remaining: 125.02m
+[INFO] [1796966435.543586568] [robot_mission_runner]: Pose: (59.06, 7.16), Elapsed: 25s, ETA: 77s, Dist remaining: 116.95m
+[INFO] [1796966440.558435046] [robot_mission_runner]: Pose: (52.62, 4.46), Elapsed: 30s, ETA: 72s, Dist remaining: 109.33m
+[INFO] [1796966445.571172968] [robot_mission_runner]: Pose: (45.09, 4.43), Elapsed: 35s, ETA: 67s, Dist remaining: 101.54m
+[INFO] [1796966450.583060349] [robot_mission_runner]: Pose: (37.59, 4.24), Elapsed: 40s, ETA: 62s, Dist remaining: 94.04m
+[INFO] [1796966455.595300132] [robot_mission_runner]: Pose: (30.07, 4.36), Elapsed: 45s, ETA: 57s, Dist remaining: 86.77m
+[INFO] [1796966460.606967979] [robot_mission_runner]: Pose: (22.56, 4.31), Elapsed: 50s, ETA: 52s, Dist remaining: 79.05m
+[INFO] [1796966465.618810858] [robot_mission_runner]: Pose: (15.05, 4.34), Elapsed: 55s, ETA: 47s, Dist remaining: 71.62m
+[INFO] [1796966470.630408668] [robot_mission_runner]: Pose: (7.59, 3.83), Elapsed: 60s, ETA: 42s, Dist remaining: 63.89m
+[INFO] [1796966475.643644316] [robot_mission_runner]: Pose: (2.32, -1.44), Elapsed: 65s, ETA: 37s, Dist remaining: 56.37m
+[INFO] [1796966480.659158986] [robot_mission_runner]: Pose: (-1.16, -7.75), Elapsed: 70s, ETA: 32s, Dist remaining: 48.85m
+[INFO] [1796966485.671815294] [robot_mission_runner]: Pose: (-1.16, -15.30), Elapsed: 75s, ETA: 27s, Dist remaining: 41.32m
+[INFO] [1796966490.684734928] [robot_mission_runner]: Pose: (-1.11, -22.81), Elapsed: 80s, ETA: 22s, Dist remaining: 33.85m
+[INFO] [1796966495.696420799] [robot_mission_runner]: Pose: (-1.11, -30.30), Elapsed: 85s, ETA: 17s, Dist remaining: 26.52m
+[INFO] [1796966500.909233737] [robot_mission_runner]: Pose: (-1.18, -38.06), Elapsed: 90s, ETA: 12s, Dist remaining: 18.20m
+[INFO] [1796966505.921209098] [robot_mission_runner]: Pose: (-1.18, -45.56), Elapsed: 95s, ETA: 7s, Dist remaining: 10.93m
+[INFO] [1796966511.134851901] [robot_mission_runner]: Pose: (-5.80, -51.33), Elapsed: 100s, ETA: 2s, Dist remaining: 3.27m
+[INFO] [1796966516.146329722] [robot_mission_runner]: Pose: (-7.96, -51.99), Elapsed: 105s, ETA: 28s, Dist remaining: 1.52m
+[INFO] [1796966519.256535619] [robot_mission_runner]: Navigation result: SUCCEEDED
+[INFO] [1796966529.256991745] [robot_mission_runner]: Navigating to drop, attempt 1/3...
+[INFO] [1796966529.270896437] [robot_mission_runner]: Navigating to goal: -35.5 -36.7...
+[INFO] [1796966534.384122974] [robot_mission_runner]: Pose: (-11.59, -50.63), Elapsed: 5s, ETA: 23s, Dist remaining: 35.00m
+[INFO] [1796966539.395859823] [robot_mission_runner]: Pose: (-19.11, -50.60), Elapsed: 10s, ETA: 18s, Dist remaining: 27.46m
+[INFO] [1796966544.607929778] [robot_mission_runner]: Pose: (-26.89, -50.69), Elapsed: 15s, ETA: 12s, Dist remaining: 19.42m
+[INFO] [1796966549.619703429] [robot_mission_runner]: Pose: (-33.50, -48.16), Elapsed: 20s, ETA: 7s, Dist remaining: 11.93m
+[INFO] [1796966554.831474812] [robot_mission_runner]: Pose: (-34.47, -40.58), Elapsed: 25s, ETA: 2s, Dist remaining: 4.33m
+[INFO] [1796966559.342765773] [robot_mission_runner]: Navigation result: SUCCEEDED
+[INFO] [1796966569.343359146] [robot_mission_runner]: Mission 1 completed.
+[INFO] [1796966569.343700597] [robot_mission_runner]: Picking from {'x': 39.0, 'y': 26.65, 'yaw': -1.5708}, dropping at {'x': -17.5, 'y': 0.18, 'yaw': -1.5708}...
+[INFO] [1796966569.343913281] [robot_mission_runner]: Navigating to pick, attempt 1/3...
+[INFO] [1796966569.363556332] [robot_mission_runner]: Navigating to goal: 39.0 26.65...
+[INFO] [1796966574.479299346] [robot_mission_runner]: Pose: (-35.34, -37.66), Elapsed: 5s, ETA: 695s, Dist remaining: 156.38m
+[INFO] [1796966579.692804274] [robot_mission_runner]: Pose: (-34.87, -38.12), Elapsed: 10s, ETA: 304s, Dist remaining: 154.93m
+[INFO] [1796966584.707163534] [robot_mission_runner]: Pose: (-34.38, -43.96), Elapsed: 15s, ETA: 99s, Dist remaining: 149.30m
+[INFO] [1796966589.722007462] [robot_mission_runner]: Pose: (-31.01, -49.99), Elapsed: 20s, ETA: 94s, Dist remaining: 141.45m
+[INFO] [1796966594.733558444] [robot_mission_runner]: Pose: (-23.56, -50.51), Elapsed: 25s, ETA: 89s, Dist remaining: 134.26m
+[INFO] [1796966599.745029420] [robot_mission_runner]: Pose: (-16.04, -50.47), Elapsed: 30s, ETA: 84s, Dist remaining: 126.64m
+[INFO] [1796966604.756521905] [robot_mission_runner]: Pose: (-8.52, -50.50), Elapsed: 35s, ETA: 79s, Dist remaining: 119.29m
+[INFO] [1796966609.767810274] [robot_mission_runner]: Pose: (-2.14, -47.41), Elapsed: 40s, ETA: 74s, Dist remaining: 111.36m
+[INFO] [1796966614.979751822] [robot_mission_runner]: Pose: (0.57, -40.39), Elapsed: 45s, ETA: 69s, Dist remaining: 103.66m
+[INFO] [1796966619.991448969] [robot_mission_runner]: Pose: (0.63, -32.88), Elapsed: 50s, ETA: 63s, Dist remaining: 95.96m
+[INFO] [1796966625.004465688] [robot_mission_runner]: Pose: (0.62, -25.38), Elapsed: 55s, ETA: 58s, Dist remaining: 88.43m
+[INFO] [1796966630.017345955] [robot_mission_runner]: Pose: (0.64, -17.85), Elapsed: 60s, ETA: 54s, Dist remaining: 81.04m
+[INFO] [1796966635.029850039] [robot_mission_runner]: Pose: (0.59, -10.34), Elapsed: 65s, ETA: 49s, Dist remaining: 73.69m
+[INFO] [1796966640.041299760] [robot_mission_runner]: Pose: (0.57, -2.82), Elapsed: 70s, ETA: 44s, Dist remaining: 66.11m
+[INFO] [1796966645.055518095] [robot_mission_runner]: Pose: (0.57, 4.69), Elapsed: 75s, ETA: 39s, Dist remaining: 58.58m
+[INFO] [1796966650.068732892] [robot_mission_runner]: Pose: (0.45, 12.21), Elapsed: 80s, ETA: 34s, Dist remaining: 51.12m
+[INFO] [1796966655.081985843] [robot_mission_runner]: Pose: (0.43, 19.72), Elapsed: 85s, ETA: 29s, Dist remaining: 43.67m
+[INFO] [1796966660.094210003] [robot_mission_runner]: Pose: (3.98, 25.90), Elapsed: 90s, ETA: 24s, Dist remaining: 36.03m
+[INFO] [1796966665.105522268] [robot_mission_runner]: Pose: (11.42, 26.42), Elapsed: 95s, ETA: 18s, Dist remaining: 28.41m
+[INFO] [1796966670.117202524] [robot_mission_runner]: Pose: (18.93, 26.54), Elapsed: 100s, ETA: 13s, Dist remaining: 20.99m
+[INFO] [1796966675.128796638] [robot_mission_runner]: Pose: (26.44, 26.57), Elapsed: 105s, ETA: 9s, Dist remaining: 13.58m
+[INFO] [1796966680.139814077] [robot_mission_runner]: Pose: (33.90, 26.09), Elapsed: 110s, ETA: 3s, Dist remaining: 5.99m
+[INFO] [1796966685.152201789] [robot_mission_runner]: Pose: (38.35, 26.63), Elapsed: 115s, ETA: 4s, Dist remaining: 1.48m
+[INFO] [1796966688.462499852] [robot_mission_runner]: Navigation result: SUCCEEDED
+[INFO] [1796966698.463090760] [robot_mission_runner]: Navigating to drop, attempt 1/3...
+[INFO] [1796966698.481951888] [robot_mission_runner]: Navigating to goal: -17.5 0.18...
+[INFO] [1796966703.594896771] [robot_mission_runner]: Pose: (36.82, 25.90), Elapsed: 5s, ETA: 65s, Dist remaining: 82.89m
+[INFO] [1796966708.806990066] [robot_mission_runner]: Pose: (29.17, 26.43), Elapsed: 10s, ETA: 49s, Dist remaining: 74.78m
+[INFO] [1796966713.819047915] [robot_mission_runner]: Pose: (21.65, 26.42), Elapsed: 15s, ETA: 45s, Dist remaining: 67.52m
+[INFO] [1796966718.831195320] [robot_mission_runner]: Pose: (14.14, 26.42), Elapsed: 20s, ETA: 40s, Dist remaining: 60.03m
+[INFO] [1796966724.042261660] [robot_mission_runner]: Pose: (6.41, 26.41), Elapsed: 25s, ETA: 34s, Dist remaining: 52.25m
+[INFO] [1796966729.254823249] [robot_mission_runner]: Pose: (-1.30, 27.20), Elapsed: 30s, ETA: 29s, Dist remaining: 43.84m
+[INFO] [1796966734.267451559] [robot_mission_runner]: Pose: (-8.76, 27.65), Elapsed: 35s, ETA: 24s, Dist remaining: 36.89m
+[INFO] [1796966739.479822967] [robot_mission_runner]: Pose: (-16.47, 27.56), Elapsed: 40s, ETA: 19s, Dist remaining: 28.86m
+[INFO] [1796966744.491775195] [robot_mission_runner]: Pose: (-18.56, 20.87), Elapsed: 45s, ETA: 14s, Dist remaining: 21.46m
+[INFO] [1796966749.504044291] [robot_mission_runner]: Pose: (-19.62, 13.51), Elapsed: 50s, ETA: 9s, Dist remaining: 13.76m
+[INFO] [1796966754.516108259] [robot_mission_runner]: Pose: (-18.56, 6.14), Elapsed: 55s, ETA: 4s, Dist remaining: 6.21m
+[INFO] [1796966759.446302683] [robot_mission_runner]: Navigation result: SUCCEEDED
+[INFO] [1796966769.447060114] [robot_mission_runner]: Mission 2 completed.
+[INFO] [1796966769.447460344] [robot_mission_runner]: Picking from {'x': 50.0, 'y': -50.7, 'yaw': 1.5708}, dropping at {'x': -11.5, 'y': -27.17, 'yaw': 1.5708}...
+[INFO] [1796966769.447711123] [robot_mission_runner]: Navigating to pick, attempt 1/3...
+[INFO] [1796966769.467488405] [robot_mission_runner]: Navigating to goal: 50.0 -50.7...
+[INFO] [1796966774.580674604] [robot_mission_runner]: Pose: (-18.46, -3.02), Elapsed: 5s, ETA: 78s, Dist remaining: 114.76m
+[INFO] [1796966779.592288795] [robot_mission_runner]: Pose: (-18.48, -10.50), Elapsed: 10s, ETA: 71s, Dist remaining: 107.08m
+[INFO] [1796966784.604297073] [robot_mission_runner]: Pose: (-18.51, -18.02), Elapsed: 15s, ETA: 66s, Dist remaining: 99.69m
+[INFO] [1796966789.616571390] [robot_mission_runner]: Pose: (-19.17, -25.24), Elapsed: 20s, ETA: 61s, Dist remaining: 92.14m
+[INFO] [1796966794.629235095] [robot_mission_runner]: Pose: (-18.47, -32.63), Elapsed: 25s, ETA: 56s, Dist remaining: 84.81m
+[INFO] [1796966799.641720216] [robot_mission_runner]: Pose: (-19.65, -39.97), Elapsed: 30s, ETA: 51s, Dist remaining: 77.35m
+[INFO] [1796966804.653726408] [robot_mission_runner]: Pose: (-17.82, -47.21), Elapsed: 35s, ETA: 46s, Dist remaining: 69.64m
+[INFO] [1796966809.666264102] [robot_mission_runner]: Pose: (-11.55, -50.42), Elapsed: 40s, ETA: 41s, Dist remaining: 62.14m
+[INFO] [1796966814.679873780] [robot_mission_runner]: Pose: (-4.00, -50.36), Elapsed: 45s, ETA: 36s, Dist remaining: 54.74m
+[INFO] [1796966819.691591671] [robot_mission_runner]: Pose: (3.50, -50.34), Elapsed: 50s, ETA: 31s, Dist remaining: 47.10m
+[INFO] [1796966824.702895305] [robot_mission_runner]: Pose: (11.02, -50.37), Elapsed: 55s, ETA: 26s, Dist remaining: 39.55m
+[INFO] [1796966829.714512153] [robot_mission_runner]: Pose: (18.51, -50.28), Elapsed: 60s, ETA: 21s, Dist remaining: 32.11m
+[INFO] [1796966834.726606248] [robot_mission_runner]: Pose: (26.03, -50.32), Elapsed: 65s, ETA: 16s, Dist remaining: 24.75m
+[INFO] [1796966839.737952465] [robot_mission_runner]: Pose: (33.54, -50.38), Elapsed: 70s, ETA: 11s, Dist remaining: 17.30m
+[INFO] [1796966844.749440384] [robot_mission_runner]: Pose: (40.98, -49.69), Elapsed: 75s, ETA: 6s, Dist remaining: 9.75m
+[INFO] [1796966849.760937544] [robot_mission_runner]: Pose: (48.10, -50.14), Elapsed: 80s, ETA: 2s, Dist remaining: 2.61m
+[INFO] [1796966854.874903467] [robot_mission_runner]: Navigation result: SUCCEEDED
+[INFO] [1796966864.875566515] [robot_mission_runner]: Navigating to drop, attempt 1/3...
+[INFO] [1796966864.910895210] [robot_mission_runner]: Navigating to goal: -11.5 -27.17...
+[INFO] [1796966870.024560370] [robot_mission_runner]: Pose: (47.59, -49.73), Elapsed: 5s, ETA: 57s, Dist remaining: 79.22m
+[INFO] [1796966875.037577721] [robot_mission_runner]: Pose: (40.09, -49.80), Elapsed: 10s, ETA: 47s, Dist remaining: 71.55m
+[INFO] [1796966880.050323255] [robot_mission_runner]: Pose: (32.60, -50.30), Elapsed: 15s, ETA: 42s, Dist remaining: 64.33m
+[INFO] [1796966885.061160649] [robot_mission_runner]: Pose: (25.09, -50.37), Elapsed: 20s, ETA: 37s, Dist remaining: 56.91m
+[INFO] [1796966890.073053939] [robot_mission_runner]: Pose: (17.57, -50.38), Elapsed: 25s, ETA: 32s, Dist remaining: 49.05m
+[INFO] [1796966895.084249605] [robot_mission_runner]: Pose: (10.06, -50.35), Elapsed: 30s, ETA: 27s, Dist remaining: 41.79m
+[INFO] [1796966900.096106697] [robot_mission_runner]: Pose: (2.55, -50.43), Elapsed: 35s, ETA: 22s, Dist remaining: 34.12m
+[INFO] [1796966905.107836463] [robot_mission_runner]: Pose: (-4.96, -50.37), Elapsed: 40s, ETA: 17s, Dist remaining: 26.72m
+[INFO] [1796966910.120017786] [robot_mission_runner]: Pose: (-10.38, -46.00), Elapsed: 45s, ETA: 12s, Dist remaining: 19.44m
+[INFO] [1796966915.131737348] [robot_mission_runner]: Pose: (-10.44, -38.51), Elapsed: 50s, ETA: 7s, Dist remaining: 11.53m
+[INFO] [1796966920.343799743] [robot_mission_runner]: Pose: (-10.46, -30.72), Elapsed: 55s, ETA: 2s, Dist remaining: 3.69m
+[INFO] [1796966924.074531999] [robot_mission_runner]: Navigation result: SUCCEEDED
+[INFO] [1796966934.075147469] [robot_mission_runner]: Mission 3 completed.
+[INFO] [1796966934.075431883] [robot_mission_runner]: Picking from {'x': 38.1, 'y': -60.0, 'yaw': 3.1416}, dropping at {'x': -33.5, 'y': -22.4, 'yaw': -1.5708}...
+[INFO] [1796966934.075639586] [robot_mission_runner]: Navigating to pick, attempt 1/3...
+[INFO] [1796966934.093288491] [robot_mission_runner]: Navigating to goal: 38.1 -60.0...
+[INFO] [1796966939.209474093] [robot_mission_runner]: Pose: (-11.42, -27.77), Elapsed: 5s, ETA: 410s, Dist remaining: 74.84m
+[INFO] [1796966944.222312736] [robot_mission_runner]: Pose: (-11.06, -28.11), Elapsed: 10s, ETA: 120s, Dist remaining: 73.69m
+[INFO] [1796966949.234412418] [robot_mission_runner]: Pose: (-10.49, -32.41), Elapsed: 15s, ETA: 45s, Dist remaining: 68.06m
+[INFO] [1796966954.246796116] [robot_mission_runner]: Pose: (-10.40, -39.93), Elapsed: 20s, ETA: 40s, Dist remaining: 61.17m
+[INFO] [1796966959.260070831] [robot_mission_runner]: Pose: (-9.84, -47.37), Elapsed: 25s, ETA: 35s, Dist remaining: 53.32m
+[INFO] [1796966964.474322145] [robot_mission_runner]: Pose: (-3.49, -50.98), Elapsed: 30s, ETA: 30s, Dist remaining: 45.75m
+[INFO] [1796966969.487182672] [robot_mission_runner]: Pose: (4.02, -50.86), Elapsed: 35s, ETA: 25s, Dist remaining: 38.36m
+[INFO] [1796966974.498847590] [robot_mission_runner]: Pose: (11.54, -50.90), Elapsed: 40s, ETA: 20s, Dist remaining: 30.15m
+[INFO] [1796966979.511003489] [robot_mission_runner]: Pose: (18.67, -52.41), Elapsed: 45s, ETA: 14s, Dist remaining: 22.38m
+[INFO] [1796966984.523720284] [robot_mission_runner]: Pose: (24.72, -56.72), Elapsed: 50s, ETA: 10s, Dist remaining: 15.57m
+[INFO] [1796966989.535030344] [robot_mission_runner]: Pose: (31.64, -59.35), Elapsed: 55s, ETA: 4s, Dist remaining: 7.48m
+[INFO] [1796966994.547475421] [robot_mission_runner]: Pose: (37.13, -59.92), Elapsed: 60s, ETA: 4s, Dist remaining: 1.92m
+[INFO] [1796966999.562248090] [robot_mission_runner]: Pose: (37.62, -60.58), Elapsed: 65s, ETA: 0s, Dist remaining: 1.41m
+[INFO] [1796967004.575233469] [robot_mission_runner]: Pose: (37.67, -60.66), Elapsed: 70s, ETA: 97s, Dist remaining: 1.67m
+[INFO] [1796967009.587835621] [robot_mission_runner]: Pose: (37.70, -60.70), Elapsed: 75s, ETA: 0s, Dist remaining: 1.66m
+[INFO] [1796967014.801535149] [robot_mission_runner]: Pose: (37.72, -60.72), Elapsed: 80s, ETA: 0s, Dist remaining: 1.55m
+[INFO] [1796967019.815052431] [robot_mission_runner]: Pose: (37.95, -60.05), Elapsed: 85s, ETA: 2s, Dist remaining: 1.08m
+[INFO] [1796967021.922425686] [robot_mission_runner]: Navigation result: SUCCEEDED
+[INFO] [1796967031.923047985] [robot_mission_runner]: Navigating to drop, attempt 1/3...
+[INFO] [1796967031.949272470] [robot_mission_runner]: Navigating to goal: -33.5 -22.4...
+[INFO] [1796967037.061025259] [robot_mission_runner]: Pose: (33.96, -58.19), Elapsed: 5s, ETA: 65s, Dist remaining: 98.05m
+[INFO] [1796967042.273545374] [robot_mission_runner]: Pose: (28.01, -53.19), Elapsed: 10s, ETA: 59s, Dist remaining: 89.90m
+[INFO] [1796967047.285768315] [robot_mission_runner]: Pose: (21.42, -50.34), Elapsed: 15s, ETA: 54s, Dist remaining: 82.45m
+[INFO] [1796967052.297486826] [robot_mission_runner]: Pose: (13.91, -50.38), Elapsed: 20s, ETA: 50s, Dist remaining: 75.30m
+[INFO] [1796967057.309133820] [robot_mission_runner]: Pose: (6.39, -50.31), Elapsed: 25s, ETA: 44s, Dist remaining: 67.42m
+[INFO] [1796967062.320832338] [robot_mission_runner]: Pose: (-1.12, -50.24), Elapsed: 30s, ETA: 40s, Dist remaining: 60.14m
+[INFO] [1796967067.534055629] [robot_mission_runner]: Pose: (-8.91, -50.29), Elapsed: 35s, ETA: 34s, Dist remaining: 52.35m
+[INFO] [1796967072.545944363] [robot_mission_runner]: Pose: (-16.46, -50.29), Elapsed: 40s, ETA: 29s, Dist remaining: 44.60m
+[INFO] [1796967077.557405208] [robot_mission_runner]: Pose: (-23.97, -50.29), Elapsed: 45s, ETA: 24s, Dist remaining: 36.87m
+[INFO] [1796967082.568983612] [robot_mission_runner]: Pose: (-31.36, -49.56), Elapsed: 50s, ETA: 19s, Dist remaining: 29.43m
+[INFO] [1796967087.580322190] [robot_mission_runner]: Pose: (-34.39, -43.23), Elapsed: 55s, ETA: 14s, Dist remaining: 21.91m
+[INFO] [1796967092.791147636] [robot_mission_runner]: Pose: (-34.38, -35.43), Elapsed: 60s, ETA: 9s, Dist remaining: 14.11m
+[INFO] [1796967097.802615088] [robot_mission_runner]: Pose: (-34.36, -27.92), Elapsed: 65s, ETA: 4s, Dist remaining: 6.60m
+[INFO] [1796967102.815105223] [robot_mission_runner]: Pose: (-33.39, -22.98), Elapsed: 70s, ETA: 2s, Dist remaining: 1.25m
+[INFO] [1796967107.827609870] [robot_mission_runner]: Pose: (-33.31, -22.79), Elapsed: 75s, ETA: 2s, Dist remaining: 0.46m
+[INFO] [1796967109.333806464] [robot_mission_runner]: Navigation result: SUCCEEDED
+[INFO] [1796967119.334442407] [robot_mission_runner]: Mission 4 completed.
+[INFO] [1796967119.334751702] [robot_mission_runner]: Picking from {'x': 9.0, 'y': -52.55, 'yaw': 1.5708}, dropping at {'x': -41.5, 'y': -8.1, 'yaw': -1.5708}...
+[INFO] [1796967119.334956422] [robot_mission_runner]: Navigating to pick, attempt 1/3...
+[INFO] [1796967119.355219346] [robot_mission_runner]: Navigating to goal: 9.0 -52.55...
+[INFO] [1796967124.467806987] [robot_mission_runner]: Pose: (-34.34, -26.76), Elapsed: 5s, ETA: 43s, Dist remaining: 65.77m
+[INFO] [1796967129.479474448] [robot_mission_runner]: Pose: (-34.31, -34.28), Elapsed: 10s, ETA: 38s, Dist remaining: 58.11m
+[INFO] [1796967134.492061859] [robot_mission_runner]: Pose: (-34.30, -41.79), Elapsed: 15s, ETA: 33s, Dist remaining: 50.66m
+[INFO] [1796967139.504999625] [robot_mission_runner]: Pose: (-32.60, -48.78), Elapsed: 20s, ETA: 28s, Dist remaining: 42.94m
+[INFO] [1796967144.518126408] [robot_mission_runner]: Pose: (-25.65, -50.73), Elapsed: 25s, ETA: 23s, Dist remaining: 35.34m
+[INFO] [1796967149.529776023] [robot_mission_runner]: Pose: (-18.15, -51.02), Elapsed: 30s, ETA: 18s, Dist remaining: 27.92m
+[INFO] [1796967154.541053799] [robot_mission_runner]: Pose: (-10.65, -50.86), Elapsed: 35s, ETA: 13s, Dist remaining: 20.63m
+[INFO] [1796967159.752886691] [robot_mission_runner]: Pose: (-2.89, -50.71), Elapsed: 40s, ETA: 8s, Dist remaining: 12.89m
+[INFO] [1796967164.764255336] [robot_mission_runner]: Pose: (4.59, -51.16), Elapsed: 45s, ETA: 3s, Dist remaining: 5.41m
+[INFO] [1796967169.775386581] [robot_mission_runner]: Pose: (8.55, -52.43), Elapsed: 50s, ETA: 3s, Dist remaining: 1.40m
+[INFO] [1796967172.549676554] [robot_mission_runner]: Navigation result: SUCCEEDED
+[INFO] [1796967182.550679648] [robot_mission_runner]: Navigating to drop, attempt 1/3...
+[INFO] [1796967182.570626782] [robot_mission_runner]: Navigating to goal: -41.5 -8.1...
+[INFO] [1796967187.683845728] [robot_mission_runner]: Pose: (5.52, -50.30), Elapsed: 5s, ETA: 59s, Dist remaining: 89.09m
+[INFO] [1796967192.694486082] [robot_mission_runner]: Pose: (-1.98, -50.30), Elapsed: 10s, ETA: 54s, Dist remaining: 81.43m
+[INFO] [1796967197.706399752] [robot_mission_runner]: Pose: (-9.48, -50.29), Elapsed: 15s, ETA: 49s, Dist remaining: 74.02m
+[INFO] [1796967202.719268775] [robot_mission_runner]: Pose: (-16.99, -50.28), Elapsed: 20s, ETA: 44s, Dist remaining: 66.19m
+[INFO] [1796967207.731373923] [robot_mission_runner]: Pose: (-24.51, -50.28), Elapsed: 25s, ETA: 39s, Dist remaining: 58.80m
+[INFO] [1796967212.743808697] [robot_mission_runner]: Pose: (-32.04, -50.28), Elapsed: 30s, ETA: 34s, Dist remaining: 51.18m
+[INFO] [1796967217.755757875] [robot_mission_runner]: Pose: (-39.46, -49.75), Elapsed: 35s, ETA: 29s, Dist remaining: 43.79m
+[INFO] [1796967222.767281969] [robot_mission_runner]: Pose: (-42.39, -43.27), Elapsed: 40s, ETA: 24s, Dist remaining: 36.19m
+[INFO] [1796967227.779490502] [robot_mission_runner]: Pose: (-42.39, -35.76), Elapsed: 45s, ETA: 19s, Dist remaining: 28.66m
+[INFO] [1796967232.792816733] [robot_mission_runner]: Pose: (-42.36, -28.21), Elapsed: 50s, ETA: 14s, Dist remaining: 21.08m
+[INFO] [1796967237.805720303] [robot_mission_runner]: Pose: (-42.36, -20.71), Elapsed: 55s, ETA: 9s, Dist remaining: 13.56m
+[INFO] [1796967242.818010584] [robot_mission_runner]: Pose: (-42.32, -13.22), Elapsed: 60s, ETA: 4s, Dist remaining: 6.13m
+[INFO] [1796967247.831611863] [robot_mission_runner]: Pose: (-41.36, -8.87), Elapsed: 65s, ETA: 4s, Dist remaining: 1.67m
+[INFO] [1796967252.842775394] [robot_mission_runner]: Pose: (-41.27, -8.80), Elapsed: 70s, ETA: 9s, Dist remaining: 0.73m
+[INFO] [1796967257.853458785] [robot_mission_runner]: Pose: (-41.59, -8.43), Elapsed: 75s, ETA: 6s, Dist remaining: 1.26m
+[INFO] [1796967258.415313243] [robot_mission_runner]: Navigation result: SUCCEEDED
+[INFO] [1796967268.415961250] [robot_mission_runner]: Mission 5 completed.
+[INFO] [1796967268.416328482] [robot_mission_runner]: Picking from {'x': 5.05, 'y': -59.6, 'yaw': 3.1416}, dropping at {'x': -17.5, 'y': 0.18, 'yaw': -1.5708}...
+[INFO] [1796967268.416535140] [robot_mission_runner]: Navigating to pick, attempt 1/3...
+[INFO] [1796967268.442441150] [robot_mission_runner]: Navigating to goal: 5.05 -59.6...
+[INFO] [1796967273.554718952] [robot_mission_runner]: Pose: (-42.35, -11.74), Elapsed: 5s, ETA: 59s, Dist remaining: 88.02m
+[INFO] [1796967278.566464911] [robot_mission_runner]: Pose: (-42.37, -19.24), Elapsed: 10s, ETA: 53s, Dist remaining: 80.69m
+[INFO] [1796967283.577901538] [robot_mission_runner]: Pose: (-42.34, -26.76), Elapsed: 15s, ETA: 48s, Dist remaining: 72.92m
+[INFO] [1796967288.589031999] [robot_mission_runner]: Pose: (-42.32, -34.27), Elapsed: 20s, ETA: 43s, Dist remaining: 65.26m
+[INFO] [1796967293.600453034] [robot_mission_runner]: Pose: (-42.37, -41.78), Elapsed: 25s, ETA: 38s, Dist remaining: 57.52m
+[INFO] [1796967298.613188517] [robot_mission_runner]: Pose: (-40.76, -48.78), Elapsed: 30s, ETA: 33s, Dist remaining: 50.03m
+[INFO] [1796967303.624430720] [robot_mission_runner]: Pose: (-33.85, -50.74), Elapsed: 35s, ETA: 28s, Dist remaining: 42.74m
+[INFO] [1796967308.835553443] [robot_mission_runner]: Pose: (-26.08, -50.74), Elapsed: 40s, ETA: 23s, Dist remaining: 35.42m
+[INFO] [1796967314.046546403] [robot_mission_runner]: Pose: (-18.29, -51.03), Elapsed: 45s, ETA: 18s, Dist remaining: 27.51m
